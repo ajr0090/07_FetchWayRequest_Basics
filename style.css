@@ -1,0 +1,186 @@
+:root {
+  --bg-color: #0b0f19;
+  --card-bg: #151c2c;
+  --panel-bg: #1a233a;
+  --text-primary: #f0f4f8;
+  --text-secondary: #8da2bb;
+  --accent-blue: #00d2ff;
+  --accent-green: #39e75f;
+  --border-color: #24324d;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+header {
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 2px solid var(--border-color);
+}
+
+h1 {
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 2px;
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+#total-counter {
+  font-weight: bold;
+  color: var(--accent-blue);
+  margin-top: 1rem;
+}
+
+.registry-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Card Grid Styles */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.planet-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.planet-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 210, 255, 0.15);
+  border-color: var(--accent-blue);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.planet-name {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.planet-id {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.badge-climate { background: #2b5c8f; color: #fff; }
+.badge-terrain { background: #226b48; color: #fff; }
+
+.data-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.spec-line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.spec-label { color: var(--text-secondary); }
+.spec-value { font-weight: 500; }
+.spec-value.highlight { color: var(--accent-blue); }
+
+.card-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+}
+
+/* Detail Side Panel Styles */
+.detail-panel {
+  background: var(--panel-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 2rem;
+  position: sticky;
+  top: 2rem;
+  height: calc(100vh - 8rem);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.detail-panel.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.placeholder-text {
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel-title {
+  font-size: 1.75rem;
+  margin: 0;
+  color: var(--accent-blue);
+}
+
+.loading-text {
+  color: var(--accent-blue);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 1024px) {
+  .registry-layout {
+    grid-template-columns: 1fr;
+  }
+  .detail-panel {
+    position: static;
+    height: auto;
+  }
+}

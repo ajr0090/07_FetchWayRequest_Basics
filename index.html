@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galactic Registry — Planet Database</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>GALACTIC PLANETARY REGISTRY</h1>
+    <p>FrontEnd By Akash Rodge</p>
+    <div id="total-counter">TOTAL SYSTEM RECORDS: --</div>
+  </header>
+
+  <main class="registry-layout">
+    <!-- Grid Container where your individual cards are painted -->
+    <section id="registry-grid" class="grid-container"></section>
+
+    <!-- Side Panel displaying detailed info on clicked card -->
+    <aside id="detail-panel" class="detail-panel empty">
+      <div id="panel-content">
+        <p class="placeholder-text">Select a planetary system from the database registry grid to initialize deep transmission link...</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
